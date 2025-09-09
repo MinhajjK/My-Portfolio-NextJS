@@ -1,7 +1,8 @@
-'use client';
+"use client";
 import { motion } from 'framer-motion';
+import Image from 'next/image';
+
 import { certificates } from '@/lib/content/certificates';
-import Image from 'next/image'; // Import Image from next/image
 
 const Certificates = () => {
   return (

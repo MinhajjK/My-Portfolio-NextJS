@@ -1,4 +1,5 @@
 import About from './About';
+import Certificates from './Certificates';
 import Contact from './Contact';
 import Email from './Email';
 import Experience from './Experience';
@@ -11,7 +12,6 @@ import Projects from './Projects';
 import Skills from './Skills';
 import Social from './Social';
 import SocialLinks from './Social/SocialLinks';
-import Certificates from './Certificates';
 
 export {
   About,

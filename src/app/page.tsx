@@ -1,5 +1,6 @@
 import {
   About,
+  Certificates,
   Contact,
   Experience,
   FeaturedProjects,
@@ -7,10 +8,8 @@ import {
   Layout,
   Projects,
   Skills,
-  Certificates,
 } from '@/containers';
-
-import type { NextPage } from 'next';
+// Removed NextPage type to satisfy import sort and because it's optional in Next 13 app dir
 
 /**
  * TODO: Create separate page for all the projects with filters (vercel | netlify | github api for automation)
@@ -18,7 +17,7 @@ import type { NextPage } from 'next';
  * TODO: Try test cases
  */
 
-const Home: NextPage = () => {
+const Home = () => {
   return (
     <>
       <Layout>

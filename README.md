@@ -1,8 +1,8 @@
 <h1 align="center">
-  https://mordred613.netlify.app/
+  https://minhajkhalil.vercel.app/
 </h1>
 <p align="center">
-  A portfolio website i.e. <a href="https://mordred613.netlify.app/" target="_blank">netlify.app</a> built with <a href="https://nextjs.org/" target="_blank">Next.js</a> and hosted with <a href="https://www.netlify.com/" target="_blank">Netlify</a>
+  A portfolio website i.e. <a href="https://minhajkhalil.vercel.app/" target="_blank">vercel.app</a> built with <a href="https://nextjs.org/" target="_blank">Next.js</a> and hosted with <a href="https://vercel.com/" target="_blank">Vercel</a>
 </p>
 
 <p align="center">
@@ -14,7 +14,7 @@
 
 <br>
 
-[![My Portfolio](https://i.imgur.com/sq9p3lq.png)](https://mordred613.netlify.app/)
+[![My Portfolio](https://i.imgur.com/sq9p3lq.png)](https://minhajkhalil.vercel.app/)
 
 ## Table of Contents
 
@@ -30,6 +30,7 @@
 - Skills
 - Experience
 - Projects
+- Certificates
 - Contact
 
 ## Built With
@@ -79,6 +80,6 @@
 
 ## Contact
 
-- Website - [https://mordred613.netlify.app/](https://mordred613.netlify.app/)
-- Github - [https://github.com/MK61395](https://github.com/MK61395)
-- LinkedIn - [linkedin.com/in/muhammad-kashif-542761168](linkedin.com/in/muhammad-kashif-542761168)
+- Website - [https://minhajkhalil.vercel.app/](https://minhajkhalil.vercel.app/)
+- Github - [https://github.com/MinhajjK](https://github.com/MinhajjK)
+- LinkedIn - [https://www.linkedin.com/in/minhaj-khalil-33b077266/](https://www.linkedin.com/in/minhaj-khalil-33b077266/)
