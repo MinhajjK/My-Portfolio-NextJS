@@ -1,6 +1,5 @@
 import {
   About,
-  Certificates,
   Contact,
   Experience,
   FeaturedProjects,
@@ -27,7 +26,6 @@ const Home = () => {
         <Experience />
         <FeaturedProjects />
         <Projects />
-        <Certificates />
         <Contact />
       </Layout>
     </>
