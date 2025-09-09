@@ -28,18 +28,25 @@ const hideNavWhileScrolling = ({
   offset?: number;
   when: boolean;
 }) => {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return;
+
   const nav = document.getElementById(id);
   if (!nav) return;
 
   let prevScrollPos = window.pageYOffset;
 
-  window.onscroll = () => {
+  const onScroll = () => {
     if (when) {
       const curScrollPos = window.pageYOffset;
       if (prevScrollPos < curScrollPos) nav.style.top = `-${offset}px`;
       else nav.style.top = '0';
       prevScrollPos = curScrollPos;
     }
+  };
+
+  window.addEventListener('scroll', onScroll);
+  return () => {
+    window.removeEventListener('scroll', onScroll);
   };
 };
 
@@ -87,7 +94,10 @@ const Navbar = () => {
   const ANIMATION_DELAY = windowWidth <= md ? 0 : 0.8;
 
   useEffect(() => {
-    hideNavWhileScrolling({ when: !navbarCollapsed });
+    const cleanup = hideNavWhileScrolling({ when: !navbarCollapsed });
+    return () => {
+      if (typeof cleanup === 'function') cleanup();
+    };
   }, [navbarCollapsed]);
 
   return (
