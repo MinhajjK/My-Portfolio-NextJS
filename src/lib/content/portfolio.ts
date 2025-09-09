@@ -23,8 +23,8 @@ export const seoData = {
     'Full-Stack Developer specializing in Next.js, Node.js/Express, and React Native. BS CS @ FAST NUCES.',
   author: 'Minhaj Khalil',
   image:
-    'https://i.imgur.com/sq9p3lq.png',
-  url: 'http://localhost:3000',
+    '/pf.jpg',
+  url: 'https://your-portfolio-domain.com',
   keywords: [
     'Minhaj Khalil',
     'Full-Stack Developer',
