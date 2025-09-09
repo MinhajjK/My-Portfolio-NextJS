@@ -24,7 +24,7 @@ const About = () => {
       <main className="flex flex-col items-center gap-16 lg:items-start lg:flex-row">
         <div className="space-y-4 lg:w-3/5">
           <p>
-            Hi, my name is Muhammad Kashif, a final year CS student at{' '}
+            Hi, my name is Minhaj Khalil and i have done my Bachelors in Computer Science from{' '}
             <Link
               href="http://isb.nu.edu.pk/"
               target="_blank"
@@ -32,11 +32,10 @@ const About = () => {
             >
               FAST NUCES Islamabad
             </Link>
-            .<br /> I am a full stack web developer who
-            wants to explore every tech stack.
+            . I am a full‑stack developer who loves building scalable web and mobile applications.
           </p>
           <p>
-            My main focus these days is exploring DevOps in-depth, learn more about AWS architecture and enhance my backend skills.
+            Recently I’ve been working with Next.js, Node.js/Express, React Native, and AWS. I enjoy creating clean UIs and reliable APIs, and I’m always up for learning something new.
           </p>
 
           {list && (

@@ -38,7 +38,8 @@ export interface FeaturedProjectType extends Omit<ProjectType, 'year' | 'repo'> 
   description: string;
   repo?: string;
   tasks?: string;
-  video?: string;  // Add this line
+  video?: string;  // MP4 source
+  videoWebm?: string;  // WebM source
 }
 
 export type CertificateType = {
@@ -47,6 +48,7 @@ export type CertificateType = {
   description: string;
   date: string;
   image: string;
+  link?: string;
 };
 
 

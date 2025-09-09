@@ -13,10 +13,10 @@ export const skillsSection: SkillsSectionType = {
         dark: '/lotties/frontend-dark.json',
       },
       points: [
-        'Building full-stack web applications using Next.js with JavaScript/TypeScript, TailwindCSS and ShadCN',
-        'Creating RESTful APIs using Express for backend development',
-        'Developing scalable server-side applications and microservices using Node.js, ensuring efficient performance and maintainability.',
-        'Building robust backend systems using Python frameworks like Django and Flask, optimizing API response times and ensuring secure data handling.',
+        'Building full‑stack web apps with Next.js (TypeScript), TailwindCSS, and ShadCN.',
+        'Designing RESTful APIs with Express and securing endpoints with validation and JWT.',
+        'Developing scalable services in Node.js with relational and NoSQL databases.',
+        'Creating cross‑platform mobile apps with React Native and Expo.',
       ],
       softwareSkills: [
         { name: 'html-5', icon: 'vscode-icons:file-type-html' },
@@ -27,30 +27,12 @@ export const skillsSection: SkillsSectionType = {
         { name: 'reactjs', icon: 'logos:react' },
         { name: 'nextjs', icon: 'logos:nextjs-icon' },
         { name: 'tailwindcss', icon: 'logos:tailwindcss-icon' },
-        { name: 'mongoDB', icon: 'logos:mongodb-icon' },  // React Native (using React logo as alternative)
-        { name: 'django', icon: 'logos:django-icon' },  // Django (alternate icon)
+        { name: 'mongoDB', icon: 'logos:mongodb-icon' },
+        { name: 'django', icon: 'logos:django-icon' },
+        { name: 'flask', icon: 'logos:flask' },
         { name: 'AWS', icon: 'logos:aws' }, // AWS (updated AWS icon)
         { name: 'docker', icon: 'logos:docker-icon' }, // Docker for containerization
         { name: 'postgresql', icon: 'logos:postgresql' }, // PostgreSQL for database
-      ],
-      
-    },
-    {
-      id: getId(),
-      title: 'UI/UX designing',
-      lottie: {
-        light: '/lotties/designing.json',
-        dark: '/lotties/designing-dark.json',
-      },
-      points: [
-        'Experience in designing user-friendly interfaces with figma',
-        'Experience in developing design systems and style guides',
-        'Providing user-friendly design solutions',
-      ],
-      softwareSkills: [
-        { name: 'figma', icon: 'logos:figma' },
-        { name: 'adobe illustrator', icon: 'logos:adobe-illustrator' },
-        { name: 'adobe photoshop', icon: 'logos:adobe-photoshop' },
       ],
     },
   ],

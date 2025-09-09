@@ -11,14 +11,6 @@ export const socialSection: SocialSectionType = {
       icon: 'lucide:linkedin',
       url: socialLinks.linkedin,
     },
-    {
-      icon: 'simple-icons:leetcode',  // LeetCode icon added
-      url: socialLinks.leetcode,  // Add your LeetCode link in socialLinks
-    },
-    {
-      icon: 'ri:medium-line',  // Medium icon added
-      url: socialLinks.medium,  // Add your Medium link in socialLinks
-    },
   ],
 };
 

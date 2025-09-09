@@ -7,15 +7,15 @@ export const aboutSection: AboutSectionType = {
   list: {
     title: 'Here are a few technologies I’ve been working with recently:',
     items: [
-      'NextJs',
-      'TailwindCSS',
-      'ExpressJs',
-      'AI/ML',
-      'Django',
-      'Docker',
-      'Kubernetes',
+      'Next.js',
+      'Node.js',
+      'Express.js',
+      'React Native',
+      'Flask',
+      'MySQL',
+      'MongoDB',
       'AWS',
     ],
   },
-  img: '/MuhammadKashif.jpg',
+  img: '/pf.jpg',
 };

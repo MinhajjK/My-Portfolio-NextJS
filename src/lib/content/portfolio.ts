@@ -7,33 +7,31 @@
 import { StringKeyValueType } from '../types';
 
 export const socialLinks: StringKeyValueType = {
-  github: 'https://github.com/MK61395',
-  linkedin: 'https://www.linkedin.com/in/muhammad-kashif-542761168',
-  medium: 'https://medium.com/@m.kashi613',  // Medium link added
-  leetcode: 'https://leetcode.com/u/Mordred613/',  // LeetCode link added
+  github: 'https://github.com/MinhajjK',
+  linkedin: 'https://www.linkedin.com/in/minhaj-khalil-33b077266/',
 };
 
 
 export const author = {
-  name: 'Muhammad Kashif',
-  email: 'm.kashi613@gmail.com',
+  name: 'Minhaj Khalil',
+  email: 'minhajkhalil680@gmail.com',
 };
 
 export const seoData = {
-  title: 'Muhammad Kashif | Software Developer',
+  title: 'Minhaj Khalil | Full-Stack Developer',
   description:
-    'Muhammad Kashif is a skilled Software Developer specializing in web and mobile applications, with expertise in React, React Native, and full-stack development.',
-  author: 'Muhammad Kashif',
+    'Full-Stack Developer specializing in Next.js, Node.js/Express, and React Native. BS CS @ FAST NUCES.',
+  author: 'Minhaj Khalil',
   image:
-    'https://i.imgur.com/sq9p3lq.png', 
-  url: 'https://mk61395.github.io/portfolio-website/', 
+    'https://i.imgur.com/sq9p3lq.png',
+  url: 'http://localhost:3000',
   keywords: [
-    'Muhammad Kashif',
-    'Kashif Portfolio',
-    'Software Developer',
+    'Minhaj Khalil',
     'Full-Stack Developer',
-    'React Developer',
-    'React Native Developer',
+    'Next.js',
+    'Node.js',
+    'React Native',
+    'FAST NUCES',
     'Portfolio',
   ],
 };

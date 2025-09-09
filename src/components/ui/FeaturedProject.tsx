@@ -1,6 +1,8 @@
+"use client";
 import { FeaturedProjectType } from '@/lib/types';
 import { blurImageURL } from '@/lib/utils/config';
 import { cn } from '@/lib/utils/helper';
+import { useCallback, useState } from 'react';
 
 import { Icon } from '@iconify/react';
 import { motion, MotionProps } from 'framer-motion';
@@ -14,6 +16,7 @@ interface Props extends FeaturedProjectType, MotionProps {
 const FeaturedProject = ({
   img,
   video,
+  videoWebm,
   name,
   url,
   repo,
@@ -24,21 +27,28 @@ const FeaturedProject = ({
   ...rest
 }: Props) => {
   const MediaPreview = () => {
-    if (video) {
+    const [videoFailed, setVideoFailed] = useState(false);
+    const onError = useCallback(() => setVideoFailed(true), []);
+
+    if ((video || videoWebm) && !videoFailed) {
       return (
-        <video 
-          autoPlay 
-          loop 
-          muted 
+        <video
+          autoPlay
+          loop
+          muted
           playsInline
-          className="object-contain w-full h-full transition-transform duration-200 group-hover:scale-105"
+          controls
+          preload="metadata"
+          poster={img}
+          onError={onError}
+          className="w-full h-full max-w-full max-h-full object-contain transition-transform duration-200 group-hover:scale-105 bg-black"
         >
-          <source src={video} type="video/mp4" />
-          Your browser does not support the video tag.
+          {videoWebm && <source src={videoWebm} type="video/webm" />}
+          {/* MP4 intentionally omitted due to playback issues */}
         </video>
       );
     }
-    
+
     return (
       <Image
         src={img}
@@ -63,16 +73,18 @@ const FeaturedProject = ({
       >
         <div
           className={cn(
-            'w-full lg:max-w-[60%] absolute inset-0 h-full lg:z-0 lg:object-contain rounded overflow-hidden shadow-2xl group',
+            'w-full lg:max-w-[60%] absolute inset-0 h-full z-10 rounded overflow-hidden group flex items-center justify-center',
             align === 'left' && 'ml-auto'
           )}
         >
           <MediaPreview />
-          <Link
-            href={`${url}`}
-            target="_blank"
-            className="absolute inset-0 z-10 block bg-transparent"
-          />
+          {!(video || videoWebm) && (
+            <Link
+              href={`${url}`}
+              target="_blank"
+              className="absolute inset-0 z-10 block bg-transparent"
+            />
+          )}
         </div>
         <div
           className={cn(
@@ -99,7 +111,7 @@ const FeaturedProject = ({
             </h2>
           </div>
 
-          <div className="rounded-sm lg:bg-bg-secondary lg:shadow-lg lg:p-5">
+          <div className="rounded-sm lg:bg-bg-secondary/60 backdrop-blur-sm lg:shadow-lg lg:p-5">
             <div
               className={cn(
                 'lg:max-w-sm text-dark-1 lg:text-inherit text-sm lg:text-base',
@@ -138,6 +150,8 @@ const FeaturedProject = ({
                 href={repo}
                 className="block duration-200 hover:text-accent"
                 target="_blank"
+                aria-label={`Open ${name} repository on GitHub`}
+                title="GitHub repository"
               >
                 <Icon icon="tabler:brand-github" width={22} height={22} />
               </a>
@@ -145,6 +159,8 @@ const FeaturedProject = ({
                 href={url}
                 className="block duration-200 hover:text-accent"
                 target="_blank"
+                aria-label={`Open ${name} live site`}
+                title="Open live site"
               >
                 <Icon icon="ci:external-link" width={24} height={24} />
               </a>
@@ -160,13 +176,15 @@ const FeaturedProject = ({
         )}
         {...rest}
       >
-        <header className={cn('w-full')}>
+        <header className={cn('w-full flex items-center justify-center')}>
           <MediaPreview />
-          <Link
-            href={`${url}`}
-            target="_blank"
-            className="absolute inset-0 z-10 block bg-transparent"
-          />
+          {!(video || videoWebm) && (
+            <Link
+              href={`${url}`}
+              target="_blank"
+              className="absolute inset-0 z-10 block bg-transparent"
+            />
+          )}
         </header>
 
         <div className={cn('bg-bg-secondary p-5 space-y-2')}>
@@ -216,6 +234,8 @@ const FeaturedProject = ({
                 href={repo}
                 className="block duration-200 hover:text-accent"
                 target="_blank"
+                aria-label={`Open ${name} repository on GitHub`}
+                title="GitHub repository"
               >
                 <Icon icon="tabler:brand-github" width={22} height={22} />
               </a>
@@ -223,6 +243,8 @@ const FeaturedProject = ({
                 href={url}
                 className="block duration-200 hover:text-accent"
                 target="_blank"
+                aria-label={`Open ${name} live site`}
+                title="Open live site"
               >
                 <Icon icon="ci:external-link" width={24} height={24} />
               </a>

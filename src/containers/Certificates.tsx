@@ -9,12 +9,15 @@ const Certificates = () => {
       <h2 className="heading-secondary text-center">Certificates</h2>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {certificates.map((cert, index) => (
-          <motion.div
+          <motion.a
+            href={cert.link || '#'}
+            target="_blank"
+            rel="noopener noreferrer"
             key={index}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: index * 0.1 }}
-            className="bg-gray-50 dark:bg-slate-800 rounded-lg p-6 shadow-lg transition-all duration-300"
+            className="bg-gray-50 dark:bg-slate-800 rounded-lg p-6 shadow-lg transition-all duration-300 block"
           >
             {/* Replace <img> with <Image /> */}
             <Image
@@ -37,7 +40,7 @@ const Certificates = () => {
               {cert.description}
             </p>
             <p className="text-sm text-gray-500">{cert.date}</p>
-          </motion.div>
+          </motion.a>
         ))}
       </div>
     </section>
