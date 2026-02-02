@@ -88,12 +88,13 @@ const FeaturedProject = ({
         </div>
         <div
           className={cn(
-            'lg:max-w-[45%] space-y-2 lg:space-y-5 w-full h-full p-5 lg:p-0',
-            'relative lg:absolute lg:top-1/2 lg:-translate-y-1/2 lg:right-0',
-            'lg:h-auto left-0 lg:left-auto top-0 right-auto',
+            'lg:max-w-[38%] space-y-2 lg:space-y-5 w-full h-full p-5 lg:p-0',
+            'relative lg:absolute lg:top-1/2 lg:-translate-y-1/2',
+            'lg:h-auto left-0 top-0 right-auto',
             'flex flex-col justify-end',
             'z-20',
-            align === 'left' && 'lg:left-0'
+            align === 'right' && 'lg:left-[62%] lg:right-[2%]',
+            align === 'left' && 'lg:left-[2%] lg:right-auto'
           )}
         >
           <div>

@@ -17,6 +17,28 @@ const featuredProjectsSection: FeaturedProjectsSectionType = {
     },
     {
       id: '2',
+      name: 'AccuraCore: Full-Stack Enterprise Claims & Workflow ERP',
+      description:
+        'Comprehensive SaaS platform for insurance and property restoration with Next.js frontend and modular Node.js/Express backend. Automates business processes from claim intake to financial close-out.',
+      tasks:
+        'Built dynamic Next.js frontend with SSR and client-side hydration for fast, responsive dashboard. Engineered decoupled RESTful API with multi-tenant data, job scheduling, and contact management. Integrated Socket.io for live notifications and Azure Blob Storage for document and image management. Developed custom orchestration for background tasks, automated reminders, and status-driven workflows. Implemented JWT authentication, role-based access control, and activity logging for security and auditability.',
+      url: 'https://app.accuracore.com',
+      img: '/accuracore.png',
+      tags: ['Next.js', 'Node.js', 'Express', 'Socket.io', 'Azure Blob Storage', 'JWT'],
+    },
+    {
+      id: '3',
+      name: 'Simply CRM – NexCore ERP & Operations Suite',
+      description:
+        'High-performance ERP platform for centralizing complex business workflows. PHP RESTful API backend with React 18 SPA frontend. Focus on scalability, business logic, and architectural complexity.',
+      tasks:
+        'Engineered ERP with PHP REST API and React 18 SPA. Implemented ApexCharts for data visualization and FullCalendar for resource scheduling. Built CRM, Project Management (Kanban/Gantt), and User Discovery modules with Redux Toolkit and React Query for state management and data synchronization.',
+      url: '#',
+      img: '/simply.png',
+      tags: ['React', 'PHP', 'Redux Toolkit', 'React Query', 'ApexCharts', 'FullCalendar'],
+    },
+    {
+      id: '4',
       name: 'FindIt – Lost and Found System',
       description:
         'Mobile app for reporting and finding lost items using map‑based search and AI‑powered visual search.',
