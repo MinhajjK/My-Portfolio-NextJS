@@ -8,7 +8,7 @@ import { StringKeyValueType } from '../types';
 
 export const socialLinks: StringKeyValueType = {
   github: 'https://github.com/MinhajjK',
-  linkedin: 'https://www.linkedin.com/in/minhaj-khalil-33b077266/',
+  linkedin: 'https://www.linkedin.com/in/minhaj-khalil/',
 };
 
 
