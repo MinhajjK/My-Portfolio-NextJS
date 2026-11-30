@@ -2,13 +2,21 @@ import { seo } from '@/lib/content';
 
 import '../styles/globals.css';
 import type { Metadata } from 'next';
-import { Archivo } from 'next/font/google';
+import { Archivo, Mrs_Saint_Delafield } from 'next/font/google';
 
 // One variable grotesque for everything, from the giant name down to the body text; self-hosted by next/font.
 const archivo = Archivo({
   subsets: ['latin'],
   axes: ['wdth'],
   variable: '--font-sans',
+  display: 'swap',
+});
+
+// A handwritten script for the signature in the top-left corner.
+const signature = Mrs_Saint_Delafield({
+  subsets: ['latin'],
+  weight: '400',
+  variable: '--font-signature',
   display: 'swap',
 });
 
@@ -62,7 +70,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={archivo.variable} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${archivo.variable} ${signature.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         {/* Marks that scripts run, so reveal styles never hide content when they don't. */}
         <script

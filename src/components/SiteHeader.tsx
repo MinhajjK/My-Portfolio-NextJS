@@ -20,7 +20,11 @@ export default function SiteHeader() {
   return (
     <header className="bar" data-scrolled={scrolled}>
       <div className="bar__inner">
-        <a className="wordmark" href="#main">
+        <a
+          className="signature"
+          href="#main"
+          aria-label="Minhaj Khalil, back to top"
+        >
           Minhaj Khalil
         </a>
         <nav aria-label="Main" className="bar__nav">

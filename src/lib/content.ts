@@ -23,7 +23,7 @@ export const hero = {
   lastName: 'Khalil',
   role: 'Full-stack engineer',
   intro:
-    'I design and build the software a business runs on, from the website that brings customers in to the dashboard, API and mobile app behind it.',
+    'I design and build the software a business runs on, from the website that brings customers in to the dashboard, API, mobile app and AI agents behind it.',
   status: 'Open to new projects',
   recent: [
     { name: 'Ironamber', href: '#ironamber' },
@@ -34,29 +34,12 @@ export const hero = {
   portraitCutout: '/work/portrait-cutout.webp',
 };
 
-export const statement =
-  'I build complete business software. The website that wins the work, the dashboard that runs it, and the API and mobile app behind both, designed, built and shipped end to end.';
-
-export const facts = [
-  {
-    value: '5',
-    label: 'products built, from the first screen to the database',
-  },
-  {
-    value: '4',
-    label: 'layers I build: website, dashboard, API and mobile app',
-  },
-  {
-    value: '3',
-    label: 'countries I have built for: Australia, the US and Pakistan',
-  },
-];
-
 export const marquee = [
   'Marketing websites',
   'Operations dashboards',
   'APIs and integrations',
   'Mobile apps',
+  'AI agents',
   'Next.js',
   'Node.js',
   'PostgreSQL',
@@ -68,28 +51,32 @@ export const services = [
   {
     name: 'Marketing websites',
     body: 'Fast, responsive sites that explain what you do and bring the enquiry in, with forms that actually reach your team.',
-    stack: 'Next.js, TypeScript, Vercel',
+    stack: 'Next.js, React, TypeScript, Tailwind, Vercel',
   },
   {
     name: 'Operations dashboards',
     body: 'The internal tool your team runs the business on: jobs, pipelines, calendars, approvals, permissions and reports.',
-    stack: 'Next.js, React, TanStack Query',
+    stack: 'Next.js, React, Redux Toolkit, TanStack Query, Mantine',
   },
   {
     name: 'APIs and integrations',
     body: 'The back end that holds it together, and the connections to the tools you already pay for, like QuickBooks and email.',
-    stack: 'Node.js, Express, PostgreSQL, MySQL',
+    stack:
+      'Node.js, Express, Django, Flask, PostgreSQL, MySQL, MongoDB, Supabase',
   },
   {
     name: 'Mobile apps',
     body: 'Apps for the people who work away from a desk, signed in against the same system as everyone else.',
-    stack: 'Flutter, React Native',
+    stack: 'Flutter, React Native, Expo, Firebase',
+  },
+  {
+    name: 'AI agents',
+    body: 'Agents that read your documents, call your own tools and APIs, and take the repetitive steps off your team, built into the system you already run.',
+    stack: 'LLM APIs, tool calling, RAG, Node.js, Python',
   },
 ];
 
 /* ---------- Projects, each with its real screens ---------- */
-
-export type Diagram = { name: string; note: string }[];
 
 export type Screen = {
   id: string;
@@ -102,8 +89,6 @@ export type Screen = {
   phone?: boolean;
   video?: string;
   poster?: string;
-  /** No public screen: drawn from the real architecture instead. */
-  diagram?: Diagram;
 };
 
 export type Project = {
@@ -127,7 +112,7 @@ export const projects: Project[] = [
     id: 'ironamber',
     name: 'Ironamber',
     summary: 'Landing page, operations dashboard, API and field app',
-    cover: ['ia-site', 'ia-ops', 'ia-phone'],
+    cover: ['ia-site', 'ia-ops'],
     client: 'Ironamber Consulting Engineers, Queensland',
     role: 'Design and full-stack build',
     years: '2026',
@@ -160,15 +145,6 @@ export const projects: Project[] = [
         alt: 'The damage-type carousel on ironambereng.com, showing fire',
       },
       {
-        id: 'ia-phone',
-        name: 'On a phone',
-        tag: 'Responsive',
-        body: 'The same site composed again for a phone: the badge, the call to action and the 24-hour promise on the first screen.',
-        img: '/work/ironamber-phone.webp',
-        alt: 'The Ironamber website on a phone',
-        phone: true,
-      },
-      {
         id: 'ia-ops',
         name: 'Operations dashboard',
         tag: 'app.ironambereng.com',
@@ -199,36 +175,6 @@ export const projects: Project[] = [
         body: 'Jobs and inspections in list, month, timeline and agenda views, with overdue work marked where the team will see it.',
         img: '/work/ironamber-ops-calendar.webp',
         alt: 'The calendar in Ironamber Operations, list view',
-      },
-      {
-        id: 'ia-api',
-        name: 'API',
-        tag: 'Node.js, PostgreSQL',
-        body: 'One API serves the site, the dashboard and the app: Express over PostgreSQL, background jobs on pg-boss, PDF reports rendered with Puppeteer, files on S3 and live updates over Socket.io.',
-        diagram: [
-          {
-            name: 'Website, dashboard, field app',
-            note: 'every client of the API',
-          },
-          { name: 'Ironamber API', note: 'Express, Joi validation, JWT' },
-          { name: 'PostgreSQL', note: 'Knex and Objection models' },
-          { name: 'pg-boss, Puppeteer, S3', note: 'jobs, PDF reports, files' },
-        ],
-      },
-      {
-        id: 'ia-app',
-        name: 'Field app',
-        tag: 'Flutter',
-        body: 'A Flutter app that takes the inspection templates out to inspectors on site, signing in against the same API with tokens kept in the device keystore.',
-        diagram: [
-          { name: 'Inspector on site', note: 'Android and iOS' },
-          { name: 'Ironamber field app', note: 'Flutter' },
-          { name: 'Ironamber API', note: 'same sign-in, same templates' },
-          {
-            name: 'Ironamber Operations',
-            note: 'the result, on the dashboard',
-          },
-        ],
       },
     ],
   },
@@ -304,21 +250,6 @@ export const projects: Project[] = [
         img: '/work/accuracore-calendar.webp',
         alt: 'AccuraCore month calendar with tasks',
       },
-      {
-        id: 'ac-quickbooks',
-        name: 'QuickBooks sync',
-        tag: 'Azure Service Bus',
-        body: 'Contacts, invoices, payments and products sync one way to QuickBooks Online through queues and a separate consumer, so a save never waits on QuickBooks.',
-        diagram: [
-          { name: 'AccuraCore API', note: 'contacts, finances, catalog saves' },
-          {
-            name: 'Azure Service Bus',
-            note: 'qb_customer, qb_financial, qb_cp_catalog',
-          },
-          { name: 'QuickBooks consumer', note: 'separate service, retries' },
-          { name: 'QuickBooks Online', note: 'customers, invoices, payments' },
-        ],
-      },
     ],
   },
   {
@@ -328,7 +259,7 @@ export const projects: Project[] = [
     cover: ['sc-boards'],
     client: 'NexCore',
     role: 'Front-end developer',
-    years: '2025',
+    years: '2025 to 2026',
     intro:
       'An ERP that pulls a company’s sales, projects and support into one place. I build the React 18 front end over a PHP REST API.',
     stack:
@@ -438,6 +369,13 @@ export const briefNeeds = [
     shipped:
       'The Ironamber field app for inspectors on site, and FindIt, a lost-and-found app with map search.',
   },
+  {
+    id: 'ai',
+    label: 'AI agent',
+    stack: 'LLM APIs, tool calling, RAG, Node.js',
+    shipped:
+      'FindIt’s AI visual search, which matches photos of lost items against found ones.',
+  },
 ] as const;
 
 /* ---------- About ---------- */
@@ -457,7 +395,7 @@ export const about = {
     {
       company: 'NexCore',
       role: 'Front-end developer',
-      dates: 'August 2025 to now',
+      dates: 'August 2025 to January 2026',
       points:
         'Simply CRM: a React 18 single-page app over a PHP API, with CRM, Kanban and Gantt project management and user discovery modules.',
     },
@@ -471,9 +409,13 @@ export const about = {
       group: 'Back end',
       items: 'Node.js, Express, Django, Flask, REST, Socket.io',
     },
-    { group: 'Data', items: 'PostgreSQL, MySQL, MongoDB, Knex, Objection' },
+    {
+      group: 'Data',
+      items: 'PostgreSQL, MySQL, MongoDB, Supabase, Firebase, Knex, Objection',
+    },
     { group: 'Mobile', items: 'Flutter, React Native, Expo' },
     { group: 'Cloud', items: 'AWS, Azure, Vercel, Docker' },
+    { group: 'AI', items: 'AI agents, LLM APIs, tool calling, RAG' },
   ],
 };
 

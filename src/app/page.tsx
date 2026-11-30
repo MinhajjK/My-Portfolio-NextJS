@@ -13,12 +13,14 @@ import Icon from '@/components/Icon';
 import ProjectBrief from '@/components/ProjectBrief';
 import Reveal from '@/components/Reveal';
 import SiteHeader from '@/components/SiteHeader';
-import Statement from '@/components/Statement';
 import WorkStack from '@/components/WorkStack';
 
 import Image from 'next/image';
 
 const [emailUser, emailDomain] = author.email.split('@');
+
+// One accent per service, taken from the site's sunset palette.
+const SERVICE_ACCENTS = ['#ef4720', '#b5325a', '#c57e3c', '#d72f3c', '#f39696'];
 
 function Marquee() {
   const row = marquee.map((m) => (
@@ -48,7 +50,6 @@ export default function Home() {
       <main id="main">
         <Hero />
         <Marquee />
-        <Statement />
         <WorkStack />
         <Gallery />
 
@@ -66,14 +67,29 @@ export default function Home() {
             </p>
           </div>
           <ul className="services__list">
-            {services.map((s) => (
+            {services.map((s, i) => (
               <li key={s.name} data-reveal>
-                <a className="service" href="#contact">
-                  <span className="service__name">{s.name}</span>
+                <a
+                  className="service"
+                  href="#contact"
+                  style={
+                    {
+                      '--accent': SERVICE_ACCENTS[i % SERVICE_ACCENTS.length],
+                    } as React.CSSProperties
+                  }
+                >
+                  <span className="service__name">
+                    <span className="service__dot" aria-hidden="true" />
+                    {s.name}
+                  </span>
                   <span className="service__body">{s.body}</span>
-                  <span className="service__stack">{s.stack}</span>
+                  <span className="service__stack">
+                    {s.stack.split(', ').map((x) => (
+                      <span key={x}>{x}</span>
+                    ))}
+                  </span>
                   <span className="service__go" aria-hidden="true">
-                    <Icon name="arrowRight" size={22} />
+                    <Icon name="arrowRight" size={20} />
                   </span>
                 </a>
               </li>

@@ -4,8 +4,7 @@ import LoopVideo from '@/components/LoopVideo';
 
 import Image from 'next/image';
 
-// One real screen from a project: a screenshot, a phone screen, a recording, or, where the part has
-// no public screen, a diagram drawn from its real architecture.
+// One real screen from a project: a screenshot, a phone screen or a recording.
 export default function ScreenPlate({
   screen,
   sizes,
@@ -15,27 +14,6 @@ export default function ScreenPlate({
   sizes: string;
   priority?: boolean;
 }) {
-  if (screen.diagram) {
-    return (
-      <div
-        className="plate plate--diagram"
-        role="img"
-        aria-label={`${screen.name}: ${screen.diagram
-          .map((d) => d.name)
-          .join(', then ')}`}
-      >
-        <ol className="diagram">
-          {screen.diagram.map((d) => (
-            <li key={d.name}>
-              <span className="diagram__name">{d.name}</span>
-              <span className="diagram__note">{d.note}</span>
-            </li>
-          ))}
-        </ol>
-      </div>
-    );
-  }
-
   if (screen.video) {
     return (
       <div className="plate plate--stage">
