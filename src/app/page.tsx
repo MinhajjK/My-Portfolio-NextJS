@@ -1,35 +1,205 @@
 import {
-  About,
-  Contact,
-  Experience,
-  FeaturedProjects,
-  Hero,
-  Layout,
-  Projects,
-  Skills,
-} from '@/containers';
-// Removed NextPage type to satisfy import sort and because it's optional in Next 13 app dir
+  about,
+  author,
+  contact,
+  marquee,
+  projects,
+  services,
+} from '@/lib/content';
 
-/**
- * TODO: Create separate page for all the projects with filters (vercel | netlify | github api for automation)
- * TODO: Switch to next13 app dir feature, when lottie files start working in app dir
- * TODO: Try test cases
- */
+import Gallery from '@/components/Gallery';
+import Hero from '@/components/Hero';
+import Icon from '@/components/Icon';
+import ProjectBrief from '@/components/ProjectBrief';
+import Reveal from '@/components/Reveal';
+import SiteHeader from '@/components/SiteHeader';
+import Statement from '@/components/Statement';
+import WorkStack from '@/components/WorkStack';
 
-const Home = () => {
+import Image from 'next/image';
+
+const [emailUser, emailDomain] = author.email.split('@');
+
+function Marquee() {
+  const row = marquee.map((m) => (
+    <span key={m} className="marquee__item">
+      {m}
+    </span>
+  ));
+  return (
+    <div className="marquee" aria-label={marquee.join(', ')} role="img">
+      <div className="marquee__track" aria-hidden="true">
+        {row}
+        {row}
+      </div>
+    </div>
+  );
+}
+
+export default function Home() {
   return (
     <>
-      <Layout>
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
+      <Reveal />
+      <SiteHeader />
+
+      <main id="main">
         <Hero />
-        <About />
-        <Skills />
-        <Experience />
-        <FeaturedProjects />
-        <Projects />
-        <Contact />
-      </Layout>
+        <Marquee />
+        <Statement />
+        <WorkStack />
+        <Gallery />
+
+        {/* What I can build: four rows that light up red. */}
+        <section
+          className="services section"
+          id="services"
+          aria-labelledby="services-title"
+        >
+          <div className="section-head" data-reveal>
+            <h2 id="services-title">What I can build for you</h2>
+            <p>
+              One engineer from the first screen to the database, so nothing is
+              lost between a designer, a front end and a back end.
+            </p>
+          </div>
+          <ul className="services__list">
+            {services.map((s) => (
+              <li key={s.name} data-reveal>
+                <a className="service" href="#contact">
+                  <span className="service__name">{s.name}</span>
+                  <span className="service__body">{s.body}</span>
+                  <span className="service__stack">{s.stack}</span>
+                  <span className="service__go" aria-hidden="true">
+                    <Icon name="arrowRight" size={22} />
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* About: the person, the record and the tools, on a light page. */}
+        <section className="about" id="about" aria-labelledby="about-title">
+          <div className="about__inner">
+            <div className="about__portrait" data-reveal>
+              <div className="portrait">
+                <Image
+                  src="/work/portrait-cutout.webp"
+                  alt="Minhaj Khalil"
+                  fill
+                  sizes="(max-width: 900px) 90vw, 34vw"
+                />
+              </div>
+            </div>
+            <div className="about__text">
+              <div className="about__intro" data-reveal>
+                <h2 id="about-title">{about.heading}</h2>
+                <p className="lead">{about.lead}</p>
+                <p>{about.body}</p>
+                <a
+                  className="pill pill--dark"
+                  href={author.resume}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Download my resume
+                  <Icon name="download" />
+                </a>
+              </div>
+
+              <div className="about__block" data-reveal>
+                <h3>Experience</h3>
+                <ul className="jobs">
+                  {about.experience.map((x) => (
+                    <li key={x.company}>
+                      <p className="jobs__head">
+                        <strong>{x.role}</strong>
+                        <span>{x.company}</span>
+                        <span className="jobs__dates">{x.dates}</span>
+                      </p>
+                      <p className="jobs__body">{x.points}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="about__block" data-reveal>
+                <h3>What I work with</h3>
+                <dl className="tools">
+                  {about.tools.map((t) => (
+                    <div key={t.group}>
+                      <dt>{t.group}</dt>
+                      <dd>{t.items}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Contact: back to the red field. */}
+        <section
+          className="contact"
+          id="contact"
+          aria-labelledby="contact-title"
+        >
+          <div className="contact__inner">
+            <div className="contact__text" data-reveal>
+              <h2 id="contact-title" className="contact__title">
+                {contact.heading}
+              </h2>
+              <p className="lead">{contact.sentence}</p>
+              <a className="contact__email" href={`mailto:${author.email}`}>
+                <span>
+                  {emailUser}@<wbr />
+                  {emailDomain}
+                </span>
+                <Icon name="arrowRight" size={28} />
+              </a>
+              <p className="contact__where">{contact.where}</p>
+              <p className="contact__social">
+                <a href={author.github} target="_blank" rel="noreferrer">
+                  GitHub
+                </a>
+                <a href={author.linkedin} target="_blank" rel="noreferrer">
+                  LinkedIn
+                </a>
+                <a href={author.resume} target="_blank" rel="noreferrer">
+                  Resume
+                </a>
+              </p>
+            </div>
+            <ProjectBrief />
+          </div>
+        </section>
+      </main>
+
+      <footer className="foot">
+        <p className="foot__name" aria-hidden="true">
+          Minhaj Khalil
+        </p>
+        <div className="foot__row">
+          <p>Full-stack engineer</p>
+          <nav className="foot__links" aria-label="Footer">
+            {projects.map((p) => (
+              <a key={p.id} href={`#${p.id}`}>
+                {p.name}
+              </a>
+            ))}
+            <a href={author.github} target="_blank" rel="noreferrer">
+              GitHub
+            </a>
+            <a href={author.linkedin} target="_blank" rel="noreferrer">
+              LinkedIn
+            </a>
+          </nav>
+          <p>© 2026</p>
+        </div>
+      </footer>
     </>
   );
-};
-
-export default Home;
+}

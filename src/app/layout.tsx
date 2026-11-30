@@ -1,39 +1,38 @@
-import { seoData } from '@/lib/content/portfolio';
-import ThemeProvider from '@/lib/hooks/use-theme';
-import fontVariables from '@/lib/utils/fonts';
-
-import Cursor from '@/components/ui/Cursor';
+import { seo } from '@/lib/content';
 
 import '../styles/globals.css';
 import type { Metadata } from 'next';
+import { Archivo } from 'next/font/google';
+
+// One variable grotesque for everything, from the giant name down to the body text; self-hosted by next/font.
+const archivo = Archivo({
+  subsets: ['latin'],
+  axes: ['wdth'],
+  variable: '--font-sans',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
-  title: seoData.title,
-  authors: [
-    {
-      name: seoData.author,
-    },
-  ],
-  description: seoData.description,
-  keywords: seoData.keywords.join(','),
-  metadataBase: new URL(seoData.url),
-  alternates: {
-    canonical: seoData.url,
-  },
+  title: seo.title,
+  description: seo.description,
+  authors: [{ name: 'Minhaj Khalil' }],
+  themeColor: '#12060e',
+  colorScheme: 'dark',
+  metadataBase: new URL(seo.url),
+  alternates: { canonical: seo.url },
   openGraph: {
     type: 'website',
-    url: seoData.url,
-    title: seoData.title,
-    description: seoData.description,
-    images: seoData.image,
-    siteName: seoData.title,
+    url: seo.url,
+    title: seo.title,
+    description: seo.description,
+    images: seo.image,
+    siteName: 'Minhaj Khalil',
   },
   twitter: {
     card: 'summary_large_image',
-    title: seoData.title,
-    description: seoData.description,
-    images: seoData.image,
-    site: seoData.url,
+    title: seo.title,
+    description: seo.description,
+    images: seo.image,
   },
   icons: [
     {
@@ -44,26 +43,8 @@ export const metadata: Metadata = {
     {
       rel: 'icon',
       type: 'image/png',
-      sizes: '512x512',
-      url: '/favicons/android-chrome-512x512.png',
-    },
-    {
-      rel: 'icon',
-      type: 'image/png',
       sizes: '192x192',
       url: '/favicons/android-chrome-192x192.png',
-    },
-    {
-      rel: 'icon',
-      type: 'image/png',
-      sizes: '96x96',
-      url: '/favicons/favicon-96x96.png',
-    },
-    {
-      rel: 'icon',
-      type: 'image/png',
-      sizes: '64x64',
-      url: '/favicons/favicon-64x64.png',
     },
     {
       rel: 'icon',
@@ -71,11 +52,7 @@ export const metadata: Metadata = {
       sizes: '32x32',
       url: '/favicons/favicon-32x32.png',
     },
-    {
-      rel: 'icon',
-      type: 'image/ico',
-      url: '/favicons/favicon.ico',
-    }
+    { rel: 'icon', url: '/favicons/favicon.ico' },
   ],
 };
 
@@ -85,14 +62,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className={archivo.variable} suppressHydrationWarning>
       <head>
-        <script src="/scripts/no-flash.js" async />
+        {/* Marks that scripts run, so reveal styles never hide content when they don't. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "document.documentElement.classList.add('js')",
+          }}
+        />
       </head>
-      <body className={`text-text bg-bg ${fontVariables}`}>
-        <Cursor className="hidden dark:lg:block" />
-        <ThemeProvider>{children}</ThemeProvider>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

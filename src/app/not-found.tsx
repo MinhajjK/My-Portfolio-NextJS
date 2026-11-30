@@ -1,22 +1,11 @@
-import { Button, ShowLottie } from '@/components';
-import { Layout } from '@/containers';
-
-const NotFound = () => {
+export default function NotFound() {
   return (
-    <Layout className="grid h-screen place-items-center">
-      <div className="w-full max-w-xl text-center">
-        <ShowLottie path="/lotties/404.json" className="mx-auto" />
-
-        <p className="mt-5 text-3xl capitalize md:text-4xl text-dark-2">
-          page not found
-        </p>
-
-        <Button type="link" href="/" size="lg" className="mt-20" sameTab center>
-          go home
-        </Button>
-      </div>
-    </Layout>
+    <main className="missing">
+      <h1>This page isn’t here</h1>
+      <p>The link may be old. Everything I’ve built is on the home page.</p>
+      <a className="pill pill--light" href="/">
+        Go to the home page
+      </a>
+    </main>
   );
-};
-
-export default NotFound;
+}
