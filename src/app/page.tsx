@@ -2,22 +2,22 @@ import {
   about,
   author,
   contact,
+  hero,
   marquee,
   projects,
   services,
 } from '@/lib/content';
 
+import ContactForm from '@/components/ContactForm';
+import CopyEmail from '@/components/CopyEmail';
 import Gallery from '@/components/Gallery';
 import Hero from '@/components/Hero';
 import Icon from '@/components/Icon';
-import ProjectBrief from '@/components/ProjectBrief';
 import Reveal from '@/components/Reveal';
 import SiteHeader from '@/components/SiteHeader';
 import WorkStack from '@/components/WorkStack';
 
 import Image from 'next/image';
-
-const [emailUser, emailDomain] = author.email.split('@');
 
 // One accent per service, taken from the site's sunset palette.
 const SERVICE_ACCENTS = ['#ef4720', '#b5325a', '#c57e3c', '#d72f3c', '#f39696'];
@@ -157,7 +157,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Contact: back to the red field. */}
+        {/* Contact: the details on the left, the enquiry form on the right. */}
         <section
           className="contact"
           id="contact"
@@ -165,55 +165,101 @@ export default function Home() {
         >
           <div className="contact__inner">
             <div className="contact__text" data-reveal>
-              <h2 id="contact-title" className="contact__title">
-                {contact.heading}
-              </h2>
+              <h2 id="contact-title">{contact.heading}</h2>
               <p className="lead">{contact.sentence}</p>
-              <a className="contact__email" href={`mailto:${author.email}`}>
-                <span>
-                  {emailUser}@<wbr />
-                  {emailDomain}
-                </span>
-                <Icon name="arrowRight" size={28} />
-              </a>
-              <p className="contact__where">{contact.where}</p>
+              <dl className="contact__details">
+                <div>
+                  <dt>Email</dt>
+                  <dd>
+                    <CopyEmail />
+                  </dd>
+                </div>
+                <div>
+                  <dt>Based in</dt>
+                  <dd>{contact.where}</dd>
+                </div>
+                <div>
+                  <dt>Status</dt>
+                  <dd className="contact__status">
+                    <span className="live-dot" aria-hidden="true" />
+                    {hero.status}
+                  </dd>
+                </div>
+              </dl>
               <p className="contact__social">
-                <a href={author.github} target="_blank" rel="noreferrer">
-                  GitHub
-                </a>
-                <a href={author.linkedin} target="_blank" rel="noreferrer">
+                <a
+                  className="pill pill--outline"
+                  href={author.linkedin}
+                  target="_blank"
+                  rel="noreferrer"
+                >
                   LinkedIn
+                  <Icon name="external" />
                 </a>
-                <a href={author.resume} target="_blank" rel="noreferrer">
+                <a
+                  className="pill pill--outline"
+                  href={author.github}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  GitHub
+                  <Icon name="external" />
+                </a>
+                <a
+                  className="pill pill--outline"
+                  href={author.resume}
+                  target="_blank"
+                  rel="noreferrer"
+                >
                   Resume
+                  <Icon name="download" />
                 </a>
               </p>
             </div>
-            <ProjectBrief />
+            <ContactForm />
           </div>
         </section>
       </main>
 
       <footer className="foot">
-        <p className="foot__name" aria-hidden="true">
-          Minhaj Khalil
-        </p>
-        <div className="foot__row">
-          <p>Full-stack engineer</p>
-          <nav className="foot__links" aria-label="Footer">
+        <div className="foot__top">
+          <div className="foot__brand">
+            <a className="signature signature--large" href="#main">
+              Minhaj Khalil
+            </a>
+            <p>
+              Full-stack engineer building websites, dashboards, APIs, mobile
+              apps and AI agents.
+            </p>
+          </div>
+          <nav className="foot__col" aria-label="Work">
+            <h2>Work</h2>
             {projects.map((p) => (
               <a key={p.id} href={`#${p.id}`}>
                 {p.name}
               </a>
             ))}
-            <a href={author.github} target="_blank" rel="noreferrer">
-              GitHub
-            </a>
+          </nav>
+          <nav className="foot__col" aria-label="Connect">
+            <h2>Connect</h2>
+            <a href={`mailto:${author.email}`}>Email</a>
             <a href={author.linkedin} target="_blank" rel="noreferrer">
               LinkedIn
             </a>
+            <a href={author.github} target="_blank" rel="noreferrer">
+              GitHub
+            </a>
+            <a href={author.resume} target="_blank" rel="noreferrer">
+              Resume
+            </a>
           </nav>
-          <p>© 2026</p>
+        </div>
+        <div className="foot__bottom">
+          <p>© 2026 Minhaj Khalil</p>
+          <a className="foot__top-link" href="#main">
+            Back to top
+            <Icon name="arrowUp" />
+          </a>
         </div>
       </footer>
     </>

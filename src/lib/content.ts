@@ -338,43 +338,28 @@ export const projects: Project[] = [
   },
 ];
 
-/* ---------- The project brief in the contact section ---------- */
+/* ---------- What a visitor can ask for in the contact form ---------- */
 
 export const briefNeeds = [
   {
     id: 'site',
     label: 'Marketing website',
-    stack: 'Next.js, TypeScript, Vercel',
-    shipped:
-      'ironambereng.com, with an enquiry form that takes attachments, issues a reference number and emails the team.',
   },
   {
     id: 'dashboard',
     label: 'Operations dashboard',
-    stack: 'Next.js, React, TanStack Query',
-    shipped:
-      'Ironamber Operations and AccuraCore: jobs, pipelines, calendars, inspection templates and role-based permissions.',
   },
   {
     id: 'api',
     label: 'API and integrations',
-    stack: 'Node.js, Express, PostgreSQL or MySQL',
-    shipped:
-      "AccuraCore's API: 50 modules, QuickBooks sync over Azure Service Bus, live notifications over Socket.io.",
   },
   {
     id: 'mobile',
     label: 'Mobile app',
-    stack: 'Flutter or React Native',
-    shipped:
-      'The Ironamber field app for inspectors on site, and FindIt, a lost-and-found app with map search.',
   },
   {
     id: 'ai',
     label: 'AI agent',
-    stack: 'LLM APIs, tool calling, RAG, Node.js',
-    shipped:
-      'FindIt’s AI visual search, which matches photos of lost items against found ones.',
   },
 ] as const;
 
@@ -422,7 +407,7 @@ export const about = {
 /* ---------- Contact ---------- */
 
 export const contact = {
-  heading: 'Let’s build it',
+  heading: 'Let’s work together',
   sentence: 'Tell me what your business runs on, and what keeps breaking.',
   where: 'Pakistan, working to Australian and US hours',
 };
