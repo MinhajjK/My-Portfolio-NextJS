@@ -1,10 +1,8 @@
 import type { Screen } from '@/lib/content';
 
-import LoopVideo from '@/components/LoopVideo';
-
 import Image from 'next/image';
 
-// One real screen from a project: a screenshot, a phone screen or a recording.
+// One real screen from a project: a screenshot or a phone screen.
 export default function ScreenPlate({
   screen,
   sizes,
@@ -14,19 +12,6 @@ export default function ScreenPlate({
   sizes: string;
   priority?: boolean;
 }) {
-  if (screen.video) {
-    return (
-      <div className="plate plate--stage">
-        <LoopVideo
-          className="phone phone--video"
-          src={screen.video}
-          poster={screen.poster ?? ''}
-          label={`${screen.name}: a screen recording`}
-        />
-      </div>
-    );
-  }
-
   if (screen.phone && screen.img) {
     return (
       <div className="plate plate--stage">

@@ -47,7 +47,6 @@ Real, shipped work (screenshots captured from the live products, personal data b
 - **AccuraCore** — claims and workflow ERP, built at sparX (`public/work/accuracore-*.webp`).
 - **Simply CRM** — NexCore ERP (`public/work/simply-crm.webp`).
 - **Bookmystay** — rental booking site bookmystay.com.pk (`public/work/bookmystay-*.webp`).
-- **FindIt** — lost-and-found mobile app (`public/findit.mp4`).
 - Portrait `public/work/portrait.webp`, résumé `public/Minhaj_CV.pdf`.
 
 Absent and must not be fabricated: testimonials, client logos, metrics, revenue or usage numbers.

@@ -330,11 +330,6 @@ p {
   object-fit: cover;
   object-position: top;
 }
-.phone--video {
-  display: block;
-  aspect-ratio: 384 / 848;
-  object-fit: cover;
-}
 /* ---------- Bar ---------- */
 
 .bar {

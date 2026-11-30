@@ -70,8 +70,6 @@ export type Screen = {
   img?: string;
   alt?: string;
   phone?: boolean;
-  video?: string;
-  poster?: string;
 };
 
 export type Project = {
@@ -287,35 +285,6 @@ export const projects: Project[] = [
         body: 'Apartments with price per night, rooms and host. Query work on the API cut its response times by about a fifth.',
         img: '/work/bookmystay-listings.webp',
         alt: 'Bookmystay listings of apartments in Islamabad',
-      },
-    ],
-  },
-  {
-    id: 'findit',
-    name: 'FindIt',
-    summary: 'Lost-and-found mobile app',
-    cover: ['fi-app'],
-    client: 'Lost-and-found mobile app',
-    role: 'Full-stack build',
-    years: '2025',
-    intro:
-      'Report something lost or found, and the app matches the two by place on a map and by comparing photos of the items.',
-    stack: 'React Native, Node.js, Express, MongoDB, Google Maps',
-    links: [
-      {
-        label: 'Code on GitHub',
-        href: 'https://github.com/MinhajjK/findit_final',
-      },
-    ],
-    screens: [
-      {
-        id: 'fi-app',
-        name: 'The app',
-        tag: 'Screen recording',
-        body: 'Quick actions to report a lost or found item, recent activity with pending matches, and messages between the two people.',
-        video: '/findit.mp4',
-        poster: '/work/findit-poster.webp',
-        phone: true,
       },
     ],
   },
