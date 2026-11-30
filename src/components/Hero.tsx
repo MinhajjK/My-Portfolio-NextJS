@@ -36,15 +36,6 @@ export default function Hero() {
             <span className="live-dot" aria-hidden="true" />
             {hero.status}
           </span>
-          <span className="hero__recent">
-            Recent work:{' '}
-            {hero.recent.map((r, i) => (
-              <span key={r.name}>
-                <a href={r.href}>{r.name}</a>
-                {i < hero.recent.length - 1 ? ', ' : ''}
-              </span>
-            ))}
-          </span>
         </p>
       </div>
 

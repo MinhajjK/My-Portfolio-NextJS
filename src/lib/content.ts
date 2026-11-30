@@ -25,27 +25,10 @@ export const hero = {
   intro:
     'I design and build the software a business runs on, from the website that brings customers in to the dashboard, API, mobile app and AI agents behind it.',
   status: 'Open to new projects',
-  recent: [
-    { name: 'Ironamber', href: '#ironamber' },
-    { name: 'AccuraCore', href: '#accuracore' },
-  ],
   portrait: '/work/portrait.webp',
   // A transparent cut-out of the portrait (an AI studio edit of the original photo). When set, the hero shows it.
   portraitCutout: '/work/portrait-cutout.webp',
 };
-
-export const marquee = [
-  'Marketing websites',
-  'Operations dashboards',
-  'APIs and integrations',
-  'Mobile apps',
-  'AI agents',
-  'Next.js',
-  'Node.js',
-  'PostgreSQL',
-  'Flutter',
-  'React Native',
-];
 
 export const services = [
   {

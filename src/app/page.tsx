@@ -3,7 +3,6 @@ import {
   author,
   contact,
   hero,
-  marquee,
   projects,
   services,
 } from '@/lib/content';
@@ -22,22 +21,6 @@ import Image from 'next/image';
 // One accent per service, taken from the site's sunset palette.
 const SERVICE_ACCENTS = ['#ef4720', '#b5325a', '#c57e3c', '#d72f3c', '#f39696'];
 
-function Marquee() {
-  const row = marquee.map((m) => (
-    <span key={m} className="marquee__item">
-      {m}
-    </span>
-  ));
-  return (
-    <div className="marquee" aria-label={marquee.join(', ')} role="img">
-      <div className="marquee__track" aria-hidden="true">
-        {row}
-        {row}
-      </div>
-    </div>
-  );
-}
-
 export default function Home() {
   return (
     <>
@@ -49,7 +32,6 @@ export default function Home() {
 
       <main id="main">
         <Hero />
-        <Marquee />
         <WorkStack />
         <Gallery />
 
